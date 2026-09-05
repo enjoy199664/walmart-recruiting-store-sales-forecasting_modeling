@@ -1,0 +1,11 @@
+# mlflow 로컬 트래킹
+mlruns/
+*.db
+
+# 파이썬
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 환경변수
+.env

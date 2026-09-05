@@ -1,0 +1,55 @@
+01-2_sql_creation_of_mart_table
+
+-- 모델링 테이블 형성
+-- features 테이블: 매장 x 시간별 연속형 변수들 (temperature, fuel_price, markdown1 등)
+-- stores: 매장 별 매장 타입 (type)과 크기 (size) 변수
+-- train: 매장 x 부서 x 시간별 주 매출 (target: weekly_sales)와 holiday 포함 주 여부 (isholiday)
+
+# train_df:
+drop table if exists walmart.train_df;
+
+create table walmart.train_df as 
+select
+wt.*,
+
+wf.temperature, wf.fuel_price, wf.markdown1, wf.markdown2, wf.markdown3, wf.markdown4, wf.markdown5,
+wf.cpi, wf.unemployment,
+
+ws.type, ws.size
+
+from walmart.train wt 
+
+left join walmart.features wf 
+on wt.store = wf.store 
+and wt.date = wf.date
+
+left join walmart.stores ws
+on wt.store = ws.store
+
+order by wt.store, wt.dept, wt.date 
+
+
+
+# test_df:
+drop table if exists walmart.test_df;
+
+create table walmart.test_df as 
+
+select
+wt.*,
+
+wf.temperature, wf.fuel_price, wf.markdown1, wf.markdown2, wf.markdown3, wf.markdown4, wf.markdown5,
+wf.cpi, wf.unemployment,
+
+ws.type, ws.size
+
+from walmart.test wt 
+
+left join walmart.features wf 
+on wt.store = wf.store 
+and wt.date = wf.date
+
+left join walmart.stores ws
+on wt.store = ws.store
+
+order by wt.store, wt.dept, wt.date 

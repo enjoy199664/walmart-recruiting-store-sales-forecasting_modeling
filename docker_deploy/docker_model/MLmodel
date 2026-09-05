@@ -1,0 +1,24 @@
+artifact_path: "file:c:/Users/USER/Desktop/\uD3EC\uD2B8\uD3F4\uB9AC\uC624/walmart-recruiting-store-sales-forecasting\
+  \ (modeling)/mlruns/1/models/m-a491b5fd617544d9b8cb2bd7918340df/artifacts"
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.13
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: pickle
+    sklearn_version: 1.9.0
+    skops_trusted_types: null
+mlflow_version: 3.14.0
+model_id: m-a491b5fd617544d9b8cb2bd7918340df
+model_size_bytes: 3274137
+model_uuid: m-a491b5fd617544d9b8cb2bd7918340df
+prompts: null
+run_id: dd77746d1a314c3887df3c2c03b0b5fe
+utc_time_created: '2026-08-12 07:50:40.297764'
